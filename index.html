@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rádio Chefe: engenheiro de corrida por voz para o Automobilista 2</title>
+  <meta name="description" content="Um engenheiro de corrida que fala com você no rádio durante as corridas do Automobilista 2. Em português, de graça e sem internet.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo" data-i18n="pular">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo">
+    <a class="marca" href="#" aria-label="Rádio Chefe, início">
+      <img src="assets/logo.svg" alt="" width="30" height="30">
+      <span data-i18n="marca">Rádio Chefe</span>
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#ouvir" data-i18n="nav.ouvir">Ouvir</a>
+      <a href="#recursos" data-i18n="nav.recursos">O que ele faz</a>
+      <a href="#historico" data-i18n="nav.historico">Estatísticas</a>
+      <a href="#instalar" data-i18n="nav.instalar">Instalar</a>
+      <a href="#perguntas" data-i18n="nav.perguntas">Perguntas</a>
+    </nav>
+    <div class="topo-acoes">
+      <div class="idioma" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="botao botao-pequeno baixar-topo" href="#baixar" data-i18n="baixar.curto">Baixar</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="abertura" id="baixar">
+      <h1 class="titulo-abertura">
+        <span data-i18n="hero.linha1">Seu engenheiro no rádio,</span>
+        <span class="linha-assunto"><span data-i18n="hero.linha2">falando de</span>
+          <span class="transmissao" aria-live="off">
+            <span class="no-ar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="assunto" id="assunto">combustível</span>
+          </span>
+        </span>
+      </h1>
+      <p class="sub-abertura" data-i18n="hero.sub">Ele acompanha a sua corrida no Automobilista 2 e fala só o que importa, na hora certa. Em português ou inglês, de graça e sem internet.</p>
+      <div class="cta">
+        <a class="botao botao-grande" id="link-baixar" href="https://github.com/radiochefe/radio-chefe/releases/latest">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="baixar.longo">Baixar o Rádio Chefe</span>
+        </a>
+        <p class="cta-nota" data-i18n="baixar.nota">Para o Automobilista 2, no Windows 11 e 10 (64 bits). Grátis, sem cadastro.</p>
+        <a class="link-ouvir" href="#ouvir" data-i18n="hero.ouvir">Ouvir como ele fala</a>
+      </div>
+      <button class="pausar" type="button" id="pausar" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path class="i-pausa" d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/><path class="i-tocar" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+        <span data-i18n="pausar">Pausar animação</span>
+      </button>
+    </section>
+
+    <section class="vitrine" data-cena="vitrine" aria-label="Painel do Rádio Chefe">
+      <div class="vitrine-palco">
+        <figure class="vitrine-janela">
+          <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/painel.webp" width="1360" height="850" loading="lazy"
+               alt="Painel do Rádio Chefe mostrando uma corrida em Interlagos: resultado, melhor volta e a classificação completa" data-i18n-alt="painel.alt">
+        </figure>
+      </div>
+    </section>
+
+    <section class="ouvir" id="ouvir">
+      <div class="largura">
+        <h2 data-i18n="ouvir.titulo">Ele fala como um engenheiro de verdade</h2>
+        <p class="lead" data-i18n="ouvir.lead">Frases curtas, com o motivo antes do conselho. Aperte o play: é a voz do programa, com o rádio e o bipe.</p>
+        <p class="aviso-idioma" data-i18n="ouvir.idioma" hidden>The radio speaks English and Portuguese: you choose in Settings.</p>
+        <div class="ouvir-grade">
+          <ol class="conversa">
+            <li class="fala" data-audio="assets/combustivel.mp3" data-n="1" data-tag="resposta" data-volta="6" data-comb="21.4">
+              <span class="quando" data-i18n="ouvir.q1">Volta 6</span>
+              <button class="play" type="button" aria-label="Ouvir" data-i18n-aria="ouvir.play"><span></span></button>
+              <p data-i18n="ouvir.f1">Combustível para mais oito voltas. Dá até o fim, com uma volta de sobra.</p>
+            </li>
+            <li class="fala" data-audio="assets/rival_box.mp3" data-n="2" data-tag="rivais" data-volta="9" data-comb="13.9">
+              <span class="quando" data-i18n="ouvir.q2">Volta 9</span>
+              <button class="play" type="button" aria-label="Ouvir" data-i18n-aria="ouvir.play"><span></span></button>
+              <p data-i18n="ouvir.f2">O carro da frente foi para o box. Pista livre, hora de forçar.</p>
+            </li>
+            <li class="fala" data-audio="assets/amarela.mp3" data-n="3" data-tag="urgente" data-volta="11" data-comb="8.9">
+              <span class="quando" data-i18n="ouvir.q3">Volta 11</span>
+              <button class="play" type="button" aria-label="Ouvir" data-i18n-aria="ouvir.play"><span></span></button>
+              <p data-i18n="ouvir.f3">Bandeira amarela no S do Senna. Cuidado.</p>
+            </li>
+            <li class="fala piloto">
+              <span class="quando" data-i18n="ouvir.q4">Você</span>
+              <span class="mic" aria-hidden="true"></span>
+              <p data-i18n="ouvir.f4">Rádio Chefe, quantas voltas faltam?</p>
+            </li>
+            <li class="fala" data-audio="assets/voltas.mp3" data-n="5" data-tag="resposta" data-volta="13" data-comb="3.9">
+              <span class="quando" data-i18n="ouvir.q5">Volta 13</span>
+              <button class="play" type="button" aria-label="Ouvir" data-i18n-aria="ouvir.play"><span></span></button>
+              <p data-i18n="ouvir.f5">Faltam três voltas. Você está em quarto, a um segundo e meio do terceiro.</p>
+            </li>
+            <li class="fala" data-audio="assets/box.mp3" data-n="6" data-tag="box" data-volta="14" data-comb="1.4">
+              <span class="quando" data-i18n="ouvir.q6">Volta 14</span>
+              <button class="play" type="button" aria-label="Ouvir" data-i18n-aria="ouvir.play"><span></span></button>
+              <p data-i18n="ouvir.f6">Box nesta volta. Quatro pneus e doze litros.</p>
+            </li>
+          </ol>
+
+          <aside class="aovivo" id="aovivo" aria-label="Ao vivo" data-i18n-aria="av.titulo">
+            <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i>
+              <button class="av-fechar" type="button" id="av-fechar" aria-label="Fechar" data-i18n-aria="av.fechar">&times;</button></div>
+            <div class="av-cabeca">
+              <h3 data-i18n="av.titulo">Ao vivo</h3>
+              <span class="av-no-ar"><i></i><span data-i18n="av.noar">No ar</span></span>
+            </div>
+            <p class="av-sub" data-i18n="av.sub">Interlagos, corrida</p>
+            <div class="av-tiles">
+              <div><span data-i18n="av.pos">Posição</span><b>P4<small>/18</small></b></div>
+              <div><span data-i18n="av.volta">Volta</span><b id="av-volta">6</b></div>
+              <div><span data-i18n="av.comb">Combustível</span><b><span id="av-comb">21,4</span><small>L</small></b>
+                <i class="av-barra"><i id="av-comb-barra"></i></i></div>
+            </div>
+            <div class="av-chat" id="av-chat" aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="volta" aria-labelledby="volta-titulo">
+      <div class="volta-palco">
+        <div class="volta-texto">
+          <h2 id="volta-titulo" data-i18n="volta.titulo">Ele vê a pista inteira</h2>
+          <p data-i18n="volta.lead">Sabe onde você está, quem vem atrás e qual curva vem a seguir. Na reta ele conta; na curva e na briga ele fica quieto.</p>
+          <p class="volta-curva"><span data-i18n="volta.agora">Agora:</span> <strong id="curva-atual">Reta dos boxes</strong></p>
+        </div>
+        <div class="volta-mapa">
+          <svg id="mapa" viewBox="0 0 1000 640" role="img" aria-label="Traçado de Interlagos" data-i18n-aria="volta.mapa">
+            <path id="pista-fundo" class="pista-fundo" d=""/>
+            <path id="pista-linha" class="pista-linha" d=""/>
+            <g id="curvas"></g>
+            <circle id="carro" r="9" cx="-50" cy="-50"/>
+          </svg>
+          <div class="balao" id="balao" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="recursos" id="recursos">
+      <div class="largura">
+        <h2 data-i18n="rec.titulo">O que ele acompanha por você</h2>
+        <ul class="quadro">
+          <li style="--cor: var(--laranja)"><h3 data-i18n="rec.t1">Combustível</h3><p data-i18n="rec.d1">Quanto tem, quanto gasta por volta, se chega no fim e quantos litros colocar no box.</p>
+            <div class="mini" aria-hidden="true"><span class="mini-barra"><i id="m-comb-barra"></i></span><b id="m-comb">8,2</b><small data-mini="voltas">voltas</small></div></li>
+          <li style="--cor: var(--amarelo)"><h3 data-i18n="rec.t2">Pneus e freios</h3><p data-i18n="rec.d2">Temperatura, desgaste e até quando os pneus aguentam.</p>
+            <div class="mini mini-pneus" aria-hidden="true"><span class="pneu">84°</span><span class="pneu">86°</span><span class="pneu">81°</span><span class="pneu">83°</span></div></li>
+          <li style="--cor: var(--vermelho)"><h3 data-i18n="rec.t3">Rivais</h3><p data-i18n="rec.d3">Quem está chegando, quem foi para o box, quem abandonou. Em multiclasse, avisa o carro mais rápido vindo.</p>
+            <div class="mini" aria-hidden="true"><span class="seta"></span><b id="m-gap">1,8</b><small data-mini="gap">s para o da frente</small></div></li>
+          <li style="--cor: var(--roxo)"><h3 data-i18n="rec.t4">Box e estratégia</h3><p data-i18n="rec.d4">Quando parar, onde você volta na pista, contagem até a entrada e o limite de velocidade.</p>
+            <div class="mini" aria-hidden="true"><small data-mini="box">Box em</small><b id="m-box">300</b><small>m</small><span class="mini-barra mini-box"><i id="m-box-barra"></i></span></div></li>
+          <li style="--cor: var(--amarelo)"><h3 data-i18n="rec.t5">Bandeiras e punições</h3><p data-i18n="rec.d5">Amarela com o lugar, azul, drive-through e avisos de limite de pista.</p>
+            <div class="mini" aria-hidden="true"><span class="bandeira" id="m-bandeira"></span><small id="m-bandeira-txt">Amarela no S do Senna</small></div></li>
+          <li style="--cor: var(--verde)"><h3 data-i18n="rec.t6">Ritmo e curvas</h3><p data-i18n="rec.d6">Melhor volta, setores e o nome de cada curva numa volta guiada.</p>
+            <div class="mini mini-setores" aria-hidden="true"><span class="setor">S1</span><span class="setor">S2</span><span class="setor">S3</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="historico" id="historico">
+      <div class="largura dividido historico-grade">
+        <div>
+          <h2 data-i18n="his.titulo">Tudo o que você correu, guardado</h2>
+          <p class="lead" data-i18n="his.lead">O jogo mostra o resultado e pronto. O Rádio Chefe guarda cada sessão no seu PC e monta o seu perfil sozinho, sem você anotar nada.</p>
+          <ul class="his-lista">
+            <li data-i18n="his.l1">Perfil com vitórias, pódios, poles e posições ganhas</li>
+            <li data-i18n="his.l2">Histórico de cada treino, quali e corrida</li>
+            <li data-i18n="his.l3">Voltas, setores, combustível e pneus de cada volta</li>
+            <li data-i18n="his.l4">Comparar voltas: onde você ganha e onde perde tempo</li>
+            <li data-i18n="his.l5">Seu recorde em cada pista, com o mapa da melhor volta</li>
+            <li data-i18n="his.l6">Gráficos e setores de qualquer piloto da corrida, não só os seus</li>
+            <li data-i18n="his.l7">Você vê quanto espaço ocupa e limpa os meses antigos com um clique</li>
+          </ul>
+        </div>
+        <figure class="his-janela">
+          <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="his-abas" role="tablist" aria-label="Painel">
+            <button type="button" role="tab" data-aba="perfil" aria-selected="true" data-i18n="his.a1">Perfil</button>
+            <button type="button" role="tab" data-aba="lista" aria-selected="false" data-i18n="his.a2">Histórico</button>
+            <button type="button" role="tab" data-aba="graficos" aria-selected="false" data-i18n="his.a3">Estatísticas</button>
+          </div>
+          <div class="his-conteudo">
+            <div class="his-aba ativa" data-aba="perfil">
+              <div class="his-tiles">
+                <div><span data-i18n="his.t1">Vitórias</span><b data-conta="7">7</b></div>
+                <div><span data-i18n="his.t2">Pódios</span><b data-conta="23">23</b></div>
+                <div><span data-i18n="his.t3">Top 5</span><b data-conta="41">41</b></div>
+                <div><span data-i18n="his.t4">Resultado médio</span><b data-conta="5.8" data-casas="1">5,8</b></div>
+                <div><span data-i18n="his.t5">Poles</span><b data-conta="4">4</b></div>
+                <div><span data-i18n="his.t6">Voltas mais rápidas</span><b class="roxo" data-conta="9">9</b></div>
+                <div><span data-i18n="his.t7">Posições ganhas</span><b class="verde" data-conta="2.1" data-casas="1" data-sinal="1">+2,1</b></div>
+                <div><span data-i18n="his.t8">Corridas</span><b data-conta="86">86</b></div>
+              </div>
+            </div>
+            <div class="his-aba" data-aba="lista">
+              <ol class="his-corridas">
+                <li><span class="hc-data">28/11</span><span class="hc-pista">Interlagos<small>Stock Car</small></span><span class="hc-pos">P6 <i>›</i> <b>P3</b></span><span class="hc-ganho verde">+3</span><span class="hc-volta roxo">1:31.412</span></li>
+                <li><span class="hc-data">27/11</span><span class="hc-pista">Spa-Francorchamps<small>GT3</small></span><span class="hc-pos">P9 <i>›</i> <b>P7</b></span><span class="hc-ganho verde">+2</span><span class="hc-volta">2:19.870</span></li>
+                <li><span class="hc-data">26/11</span><span class="hc-pista">Road Atlanta<small>GTE</small></span><span class="hc-pos">P2 <i>›</i> <b>P1</b></span><span class="hc-ganho verde">+1</span><span class="hc-volta roxo">1:18.903</span></li>
+                <li><span class="hc-data">25/11</span><span class="hc-pista">Goiânia<small>Stock Car</small></span><span class="hc-pos">P4 <i>›</i> <b>P5</b></span><span class="hc-ganho vermelho">−1</span><span class="hc-volta">1:20.558</span></li>
+                <li><span class="hc-data">24/11</span><span class="hc-pista">Monza<small>LMP2</small></span><span class="hc-pos">P11 <i>›</i> <b>P6</b></span><span class="hc-ganho verde">+5</span><span class="hc-volta">1:41.227</span></li>
+                <li><span class="hc-data">23/11</span><span class="hc-pista">Tarumã<small>Stock Car</small></span><span class="hc-pos">P3 <i>›</i> <b>P2</b></span><span class="hc-ganho verde">+1</span><span class="hc-volta">1:06.396</span></li>
+              </ol>
+            </div>
+            <div class="his-aba" data-aba="graficos">
+              <p class="his-graf-titulo" data-i18n="his.g1">Onde você chega</p>
+              <div class="his-barras">
+                <i style="--v:.55"><em>P1</em></i><i style="--v:.8"><em>P2</em></i><i style="--v:1"><em>P3</em></i><i style="--v:.7"><em>P4</em></i><i style="--v:.85"><em>P5</em></i>
+                <i style="--v:.6"><em>P6</em></i><i style="--v:.45"><em>P7</em></i><i style="--v:.35"><em>P8</em></i><i style="--v:.2"><em>P9</em></i><i style="--v:.15"><em>P10</em></i>
+              </div>
+              <p class="his-graf-titulo" data-i18n="his.g2">Posição média por mês</p>
+              <svg class="his-linha" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,70 L57,62 L114,66 L171,48 L228,42 L285,30 L342,26 L400,14" pathLength="1"/>
+              </svg>
+            </div>
+          </div>
+          <figcaption data-i18n="his.exemplo">Dados de exemplo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="comandos">
+      <div class="largura dividido">
+        <div>
+          <h2 data-i18n="cmd.titulo">Pergunte quando quiser</h2>
+          <p class="lead" data-i18n="cmd.lead">Diga "Rádio Chefe" ou aperte um botão do volante, e pergunte. Ele entende sem internet.</p>
+        </div>
+        <ul class="perguntas-voz">
+          <li data-i18n="cmd.c1">"Combustível"</li>
+          <li data-i18n="cmd.c2">"Quantas voltas faltam?"</li>
+          <li data-i18n="cmd.c3">"Carro da frente"</li>
+          <li data-i18n="cmd.c4">"Como estão os pneus?"</li>
+          <li data-i18n="cmd.c5">"Estratégia"</li>
+          <li data-i18n="cmd.c6">"Volta guiada"</li>
+          <li data-i18n="cmd.c7">"Para" (e ele se cala)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="calado">
+      <div class="largura dividido">
+        <div>
+          <h2 data-i18n="cal.titulo">E fica quieto quando precisa</h2>
+          <p class="lead" data-i18n="cal.lead">Se um amigo começa a falar no Discord, ele para e espera. Na largada, na disputa e no meio da curva, só fala se for urgente.</p>
+        </div>
+        <div class="onda-call" aria-hidden="true">
+          <div class="trilha"><span class="rotulo" data-i18n="cal.amigo">Amigo no Discord</span><b class="voz amigo"></b></div>
+          <div class="trilha"><span class="rotulo" data-i18n="marca">Rádio Chefe</span><b class="voz radio"></b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="promessa">
+      <div class="largura">
+        <p class="promessa-frase">
+          <span data-i18n="pro.l1">De graça.</span>
+          <span data-i18n="pro.l2">Sem internet.</span>
+          <span data-i18n="pro.l3">Nada sai do seu PC.</span>
+        </p>
+        <p class="lead" data-i18n="pro.lead">Sem conta, sem anúncio, sem rastreamento. Suas corridas, gravações e relatórios ficam só no seu computador. Só sai o feedback que você mesmo decidir enviar.</p>
+      </div>
+    </section>
+
+    <section class="instalar" id="instalar">
+      <div class="largura">
+        <h2 data-i18n="ins.titulo">Pronto em três passos</h2>
+        <ol class="passos">
+          <li>
+            <h3 data-i18n="ins.t1">Baixe e instale</h3>
+            <p data-i18n="ins.d1">Já vem tudo dentro: a voz, o reconhecimento de voz e o painel. Não precisa instalar mais nada nem ser administrador.</p>
+          </li>
+          <li>
+            <h3 data-i18n="ins.t2">Se o Windows avisar, siga em frente</h3>
+            <p data-i18n="ins.d2">Programa novo e sem assinatura paga ganha o aviso azul do Windows. Clique em "Mais informações" e depois em "Executar assim mesmo".</p>
+          </li>
+          <li>
+            <h3 data-i18n="ins.t3">Ligue a telemetria no jogo</h3>
+            <p data-i18n="ins.d3">No Automobilista 2: Opções, Sistema, Memória compartilhada, "Project CARS 2". Abra o Rádio Chefe, aperte "Ligar o rádio" e vá para a pista.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="faq" id="perguntas">
+      <div class="largura estreita">
+        <h2 data-i18n="faq.titulo">Perguntas frequentes</h2>
+        <details><summary data-i18n="faq.p1">Quais jogos funcionam?</summary><p data-i18n="faq.r1">Por enquanto o Automobilista 2. Outros simuladores podem vir depois.</p></details>
+        <details><summary data-i18n="faq.p2">Funciona no Windows 32 bits?</summary><p data-i18n="faq.r2">Não. O Automobilista 2 só roda em 64 bits, então o rádio também. Windows 11 e Windows 10 de 64 bits funcionam.</p></details>
+        <details><summary data-i18n="faq.p3">Precisa de internet?</summary><p data-i18n="faq.r3">Não. A voz e o reconhecimento de comandos rodam no seu PC. A internet só é usada para baixar atualizações (dá para desligar) e para mandar um feedback, se você quiser.</p></details>
+        <details><summary data-i18n="faq.p4">Pesa no jogo?</summary><p data-i18n="faq.r4">Ele roda com prioridade baixa e usa pouco processador, para não roubar quadros do jogo.</p></details>
+        <details><summary data-i18n="faq.p5">Preciso de um headset?</summary><p data-i18n="faq.r5">É o recomendado: com fone e microfone, o microfone não ouve o jogo nem os seus amigos e os comandos funcionam melhor.</p></details>
+        <details><summary data-i18n="faq.p6">O antivírus reclamou. É seguro?</summary><p data-i18n="faq.r6">Programas novos sem assinatura paga às vezes levam alarme falso. O código é aberto e cada versão tem o código de conferência publicado na página de download.</p></details>
+        <details><summary data-i18n="faq.p7">Achei um erro. Como aviso?</summary><p data-i18n="faq.r7">Pela tela Feedback do próprio programa: escreva, confira o que vai e clique em Enviar. Sem cadastro e sem conta.</p></details>
+      </div>
+    </section>
+
+    <section class="final">
+      <img src="assets/logo.svg" alt="" width="72" height="72">
+      <h2 data-i18n="fim.titulo">Bora para a pista</h2>
+      <a class="botao botao-grande" href="https://github.com/radiochefe/radio-chefe/releases/latest">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="baixar.longo">Baixar o Rádio Chefe</span>
+      </a>
+      <p class="cta-nota" data-i18n="baixar.nota">Para o Automobilista 2, no Windows 11 e 10 (64 bits). Grátis, sem cadastro.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="largura rodape-grade">
+      <p data-i18n="rod.feito">Feito no Brasil, por quem corre no simulador.</p>
+      <p data-i18n="rod.creditos">Inspirado no Crew Chief (licença MIT). Voz: Piper. Reconhecimento de voz: Vosk.</p>
+      <p><a href="https://github.com/radiochefe/radio-chefe" data-i18n="rod.codigo">Código no GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="site.js" defer></script>
+</body>
+</html>

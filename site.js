@@ -1,0 +1,451 @@
+
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const menosMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  const EN = {
+    "pular": "Skip to content",
+    "nav.ouvir": "Listen", "nav.recursos": "What it does", "nav.instalar": "Install", "nav.perguntas": "FAQ",
+    "marca": "Radio Chef",
+    "baixar.curto": "Download", "baixar.longo": "Download Radio Chef",
+    "baixar.nota": "For Automobilista 2, on Windows 11 and 10 (64-bit). Free, no sign-up.",
+    "hero.linha1": "Your engineer on the radio,", "hero.linha2": "talking about",
+    "hero.sub": "It follows your race in Automobilista 2 and says only what matters, right when it matters. In English or Portuguese, free and fully offline.",
+    "hero.ouvir": "Hear how it sounds", "pausar": "Pause animation",
+    "painel.alt": "Radio Chef dashboard showing a race at Interlagos: result, best lap and the full classification",
+    "ouvir.titulo": "It talks like a real race engineer",
+    "ouvir.lead": "Short calls, with the reason before the advice. Press play: that is the program's own voice, with the radio effect and the beep.",
+    "ouvir.idioma": "The radio speaks English and Portuguese: you choose in Settings.",
+    "ouvir.play": "Play",
+    "ouvir.q1": "Lap 6", "ouvir.q2": "Lap 9", "ouvir.q3": "Lap 11", "ouvir.q4": "You", "ouvir.q5": "Lap 13", "ouvir.q6": "Lap 14",
+    "ouvir.f1": "Fuel for eight more laps. You make the finish with one lap to spare.",
+    "ouvir.f2": "The car ahead just pitted. Clear track, time to push.",
+    "ouvir.f3": "Yellow flag at the Senna S. Careful.",
+    "ouvir.f4": "Radio Chef, how many laps to go?",
+    "ouvir.f5": "Three laps to go. You are fourth, one and a half seconds behind third.",
+    "ouvir.f6": "Box this lap. Four tyres and twelve litres.",
+    "av.titulo": "Live", "av.noar": "On air", "av.sub": "Interlagos, race", "av.pos": "Position", "av.volta": "Lap",
+    "av.comb": "Fuel", "av.fechar": "Close",
+    "volta.titulo": "It sees the whole track",
+    "volta.lead": "It knows where you are, who is behind and which corner comes next. On the straight it talks; in the corner and in a fight it stays quiet.",
+    "volta.agora": "Now:", "volta.mapa": "Interlagos track map",
+    "nav.historico": "Stats",
+    "his.titulo": "Everything you've raced, saved",
+    "his.lead": "The game shows the result and that's it. Radio Chef saves every session on your PC and builds your profile on its own, no note-taking.",
+    "his.l1": "Profile with wins, podiums, poles and positions gained",
+    "his.l2": "History of every practice, qualifying and race",
+    "his.l3": "Lap times, sectors, fuel and tyres for every lap",
+    "his.l4": "Compare laps: where you gain and where you lose time",
+    "his.l5": "Your record at every track, with a map of your best lap",
+    "his.l6": "Charts and sectors for any driver in the race, not just you",
+    "his.l7": "See how much space it uses and clear old months with one click",
+    "his.a1": "Profile", "his.a2": "History", "his.a3": "Stats",
+    "his.t1": "Wins", "his.t2": "Podiums", "his.t3": "Top 5", "his.t4": "Average finish", "his.t5": "Poles",
+    "his.t6": "Fastest laps", "his.t7": "Positions gained", "his.t8": "Races",
+    "his.g1": "Where you finish", "his.g2": "Average position by month", "his.exemplo": "Sample data",
+    "rec.titulo": "What it keeps an eye on for you",
+    "rec.t1": "Fuel", "rec.d1": "How much is left, how much you burn per lap, whether you make the finish and how many litres to add in the pits.",
+    "rec.t2": "Tyres and brakes", "rec.d2": "Temperature, wear and how long the tyres will last.",
+    "rec.t3": "Rivals", "rec.d3": "Who is closing in, who pitted, who retired. In multiclass, it warns you about faster cars coming through.",
+    "rec.t4": "Pit and strategy", "rec.d4": "When to stop, where you rejoin, the countdown to the pit entry and the speed limit.",
+    "rec.t5": "Flags and penalties", "rec.d5": "Yellow with the location, blue, drive-through and track limit warnings.",
+    "rec.t6": "Pace and corners", "rec.d6": "Best lap, sectors and the name of every corner on a guided lap.",
+    "cmd.titulo": "Ask whenever you want",
+    "cmd.lead": "Say \"Radio Chef\" or press a button on your wheel, then ask. It understands you without internet.",
+    "cmd.c1": "\"Fuel\"", "cmd.c2": "\"How many laps to go?\"", "cmd.c3": "\"Car ahead\"", "cmd.c4": "\"How are the tyres?\"",
+    "cmd.c5": "\"Strategy\"", "cmd.c6": "\"Guided lap\"", "cmd.c7": "\"Stop\" (and it goes quiet)",
+    "cal.titulo": "And it stays quiet when it should",
+    "cal.lead": "If a friend starts talking on Discord, it stops and waits. At the start, in a fight and mid-corner, it only speaks if it is urgent.",
+    "cal.amigo": "Friend on Discord",
+    "pro.l1": "Free.", "pro.l2": "No internet.", "pro.l3": "Nothing leaves your PC.",
+    "pro.lead": "No account, no ads, no tracking. Your races, recordings and reports stay on your computer. Only the feedback you choose to send ever leaves it.",
+    "ins.titulo": "Ready in three steps",
+    "ins.t1": "Download and install", "ins.d1": "Everything is included: the voice, speech recognition and the dashboard. Nothing else to install, no admin rights needed.",
+    "ins.t2": "If Windows warns you, carry on", "ins.d2": "New programs without a paid signature get the blue Windows warning. Click \"More info\" and then \"Run anyway\".",
+    "ins.t3": "Turn on telemetry in the game", "ins.d3": "In Automobilista 2: Options, System, Shared Memory, \"Project CARS 2\". Open Radio Chef, press \"Turn on the radio\" and hit the track.",
+    "faq.titulo": "Frequently asked questions",
+    "faq.p1": "Which games work?", "faq.r1": "Automobilista 2 for now. Other sims may come later.",
+    "faq.p2": "Does it run on 32-bit Windows?", "faq.r2": "No. Automobilista 2 is 64-bit only, so the radio is too. 64-bit Windows 11 and Windows 10 work.",
+    "faq.p3": "Does it need internet?", "faq.r3": "No. The voice and command recognition run on your PC. Internet is only used to download updates (you can turn that off) and to send feedback, if you want to.",
+    "faq.p4": "Does it hurt game performance?", "faq.r4": "It runs at low priority and uses very little CPU, so it does not steal frames from the game.",
+    "faq.p5": "Do I need a headset?", "faq.r5": "It is recommended: with headphones and a mic, the microphone does not pick up the game or your friends and commands work better.",
+    "faq.p6": "My antivirus complained. Is it safe?", "faq.r6": "New programs without a paid signature sometimes get false alarms. The code is open and every release has its checksum published on the download page.",
+    "faq.p7": "I found a bug. How do I report it?", "faq.r7": "From the Feedback screen in the program: write it, check what is sent and click Send. No sign-up, no account.",
+    "fim.titulo": "Let's hit the track",
+    "rod.feito": "Made in Brazil, by sim racers.",
+    "rod.creditos": "Inspired by Crew Chief (MIT license). Voice: Piper. Speech recognition: Vosk.",
+    "rod.codigo": "Code on GitHub",
+  };
+  const TXT = {
+    pt: {
+      assuntos: ["combustível", "pneus", "box", "rivais", "bandeiras", "estratégia"],
+      voce: "Você", radio: "Rádio Chefe", volta: "Volta", pausar: "Pausar animação", retomar: "Retomar animação",
+      perguntas: { 1: "Combustível", 5: "Quantas voltas faltam?" },
+      tags: { resposta: "RESPOSTA", urgente: "URGENTE", box: "BOX E ESTRATÉGIA", rivais: "RIVAIS" },
+      baloes: { amarela: "Bandeira amarela no S do Senna. Cuidado.", classe: "Carro mais rápido chegando, de outra classe.",
+                setor: "Dois décimos mais rápido no setor dois.", box: "Box nesta volta. Lembra do limitador.", reta: "Reta dos boxes" },
+      mini: { voltas: "voltas", gap: "s para o da frente", box: "Box em", boxAgora: "Box!",
+              bandeiras: ["Amarela no S do Senna", "Azul: carro mais rápido atrás", "Verde: pista livre"] },
+    },
+    en: {
+      assuntos: ["fuel", "tyres", "pit stops", "rivals", "flags", "strategy"],
+      voce: "You", radio: "Radio Chef", volta: "Lap", pausar: "Pause animation", retomar: "Play animation",
+      perguntas: { 1: "Fuel", 5: "How many laps to go?" },
+      tags: { resposta: "ANSWER", urgente: "URGENT", box: "PIT AND STRATEGY", rivais: "RIVALS" },
+      baloes: { amarela: "Yellow flag at the Senna S. Careful.", classe: "Faster car coming, different class.",
+                setor: "Two tenths quicker in sector two.", box: "Box this lap. Remember the limiter.", reta: "Main straight" },
+      mini: { voltas: "laps", gap: "s to the car ahead", box: "Box in", boxAgora: "Box!",
+              bandeiras: ["Yellow at the Senna S", "Blue: faster car behind", "Green: track clear"] },
+    },
+  };
+  const COR_TAG = { resposta: "#3b82f6", urgente: "#f5c400", box: "#ff6a3d", rivais: "#b48cff" };
+
+  const PT = {};
+  $$("[data-i18n]").forEach((el) => { PT[el.dataset.i18n] = el.textContent; });
+  $$("[data-i18n-alt]").forEach((el) => { PT[el.dataset.i18nAlt] = el.alt; });
+  $$("[data-i18n-aria]").forEach((el) => { PT[el.dataset.i18nAria] = el.getAttribute("aria-label"); });
+  const PT_TITULO = document.title;
+
+  let idioma = "pt";
+  const num = (v, casas = 1) => v.toFixed(casas).replace(".", idioma === "pt" ? "," : ".");
+  const formatarConta = (b, v) => (b.dataset.sinal ? "+" : "") + num(v, +(b.dataset.casas || 0));
+
+  function aplicarIdioma(l) {
+    idioma = l;
+    const d = l === "en" ? EN : PT;
+    $$("[data-i18n]").forEach((el) => { const t = d[el.dataset.i18n]; if (t != null) el.textContent = t; });
+    $$("[data-i18n-alt]").forEach((el) => { const t = d[el.dataset.i18nAlt]; if (t) el.alt = t; });
+    $$("[data-i18n-aria]").forEach((el) => { const t = d[el.dataset.i18nAria]; if (t) el.setAttribute("aria-label", t); });
+    $$("[data-mini]").forEach((el) => { el.textContent = TXT[l].mini[el.dataset.mini]; });
+    $$("[data-conta]").forEach((b) => { b.textContent = formatarConta(b, parseFloat(b.dataset.conta)); });
+    document.documentElement.lang = l === "en" ? "en" : "pt-BR";
+    document.title = l === "en" ? "Radio Chef: voice race engineer for Automobilista 2" : PT_TITULO;
+    $$(".idioma button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+    $(".aviso-idioma").hidden = l !== "en";
+    $("#assunto").textContent = TXT[l].assuntos[iAssunto % TXT[l].assuntos.length];
+    $("span", botaoPausar).textContent = pausado ? TXT[l].retomar : TXT[l].pausar;
+    try { localStorage.setItem("rc-idioma", l); } catch {  }
+    desenharVolta(true);
+  }
+  $$(".idioma button").forEach((b) => b.addEventListener("click", () => aplicarIdioma(b.dataset.lang)));
+
+  let iAssunto = 0, pausado = false;
+  const assunto = $("#assunto");
+  setInterval(() => {
+    if (pausado || menosMovimento || document.hidden) return;
+    assunto.classList.add("trocando");
+    setTimeout(() => {
+      iAssunto += 1;
+      assunto.textContent = TXT[idioma].assuntos[iAssunto % TXT[idioma].assuntos.length];
+      assunto.classList.remove("trocando");
+    }, 260);
+  }, 2400);
+
+  const botaoPausar = $("#pausar");
+  botaoPausar.addEventListener("click", () => {
+    pausado = !pausado;
+    document.body.classList.toggle("pausado", pausado);
+    botaoPausar.setAttribute("aria-pressed", String(pausado));
+    $("span", botaoPausar).textContent = pausado ? TXT[idioma].retomar : TXT[idioma].pausar;
+    ligarVolta();
+  });
+
+  const aovivo = $("#aovivo"), chat = $("#av-chat");
+  const audio = new Audio();
+  audio.preload = "none";
+  let tocando = null, msgAtual = null, rodada = 0;
+
+  function abrirAoVivo() { aovivo.classList.add("aberto"); }
+  $("#av-fechar").addEventListener("click", () => { pararFala(); aovivo.classList.remove("aberto"); });
+
+  function balaoChat(tipo, cab, texto, tag) {
+    const m = document.createElement("div");
+    m.className = `msg ${tipo}${tag === "urgente" ? " urgente" : ""}`;
+    if (tag) m.style.setProperty("--tag", COR_TAG[tag]);
+    const c = document.createElement("div");
+    c.className = "msg-cab";
+    c.innerHTML = cab;
+    const t = document.createElement("div");
+    t.className = "msg-txt";
+    if (texto != null) t.textContent = texto;
+    m.append(c, t);
+    chat.append(m);
+    while (chat.children.length > 8) chat.firstElementChild.remove();
+    chat.scrollTop = chat.scrollHeight;
+    return m;
+  }
+
+  function textoAparecendo(caixa, texto) {
+
+    caixa.textContent = "";
+    texto.split(" ").forEach((p, i) => {
+      const s = document.createElement("span");
+      s.textContent = (i ? " " : "") + p;
+      s.className = "ainda";
+      caixa.append(s);
+    });
+  }
+  function acenderAte(fracao) {
+    if (!msgAtual) return;
+    const ps = $$(".msg-txt span", msgAtual);
+    const n = Math.ceil(ps.length * Math.min(1, Math.max(0, fracao)));
+    ps.forEach((s, i) => s.classList.toggle("ainda", i >= n));
+  }
+  audio.addEventListener("timeupdate", () => {
+    if (!audio.duration) return;
+
+    acenderAte((audio.currentTime - 0.3) / Math.max(0.5, audio.duration - 0.55));
+  });
+  audio.addEventListener("ended", () => { acenderAte(1); tocando?.classList.remove("tocando"); tocando = null; msgAtual = null; });
+
+  function pararFala() {
+    rodada += 1;
+    audio.pause();
+    acenderAte(1);
+    $$(".ouvindo", chat).forEach((o) => o.remove());
+    tocando?.classList.remove("tocando");
+    tocando = null; msgAtual = null;
+  }
+
+  function atualizarPainel(li) {
+    $("#av-volta").textContent = li.dataset.volta;
+    const comb = parseFloat(li.dataset.comb);
+    $("#av-comb").textContent = num(comb);
+    $("#av-comb-barra").style.width = `${Math.min(100, (comb / 35) * 100)}%`;
+    $("#av-comb").parentElement.style.color = comb < 3 ? "var(--vermelho)" : "";
+  }
+
+  async function falar(li) {
+    if (tocando === li) { pararFala(); return; }
+    pararFala();
+    const minha = rodada;
+    tocando = li;
+    li.classList.add("tocando");
+    abrirAoVivo();
+    atualizarPainel(li);
+    const n = li.dataset.n, T = TXT[idioma];
+    const pergunta = T.perguntas[n];
+    if (pergunta) {
+      const voce = balaoChat("voce", `<span>${T.voce}</span><span class="ouvindo"><i></i><i></i><i></i></span>`, "");
+      await esperar(500);
+      if (minha !== rodada) return;
+      $(".msg-txt", voce).textContent = pergunta;
+      chat.scrollTop = chat.scrollHeight;
+      await esperar(550);
+      $(".ouvindo", voce)?.remove();
+      if (minha !== rodada) return;
+    }
+    const tag = li.dataset.tag;
+    msgAtual = balaoChat("radio", `<span>${T.radio}</span><span class="tag">${T.tags[tag]}</span><span>${T.volta} ${li.dataset.volta}</span>`, null, tag);
+    textoAparecendo($(".msg-txt", msgAtual), $("p", li).textContent);
+    chat.scrollTop = chat.scrollHeight;
+
+    audio.src = idioma === "en" ? li.dataset.audio.replace("assets/", "assets/en/") : li.dataset.audio;
+    audio.currentTime = 0;
+    audio.play().catch(() => acenderAte(1));
+  }
+  $$(".fala[data-audio]").forEach((li) => $(".play", li).addEventListener("click", () => falar(li)));
+
+  let pista = null, comprimento = 0, curvasEls = [];
+  const linha = $("#pista-linha"), fundo = $("#pista-fundo"), carro = $("#carro"), balao = $("#balao");
+  const curvaAtual = $("#curva-atual");
+  const FALAS_VOLTA = [
+    { de: 0.075, ate: 0.16, chave: "amarela" },
+    { de: 0.33, ate: 0.43, chave: "classe" },
+    { de: 0.62, ate: 0.72, chave: "setor" },
+    { de: 0.86, ate: 0.97, chave: "box" },
+  ];
+  const DURACAO_VOLTA = 22000, PAUSA_LINHA = 1400;
+  let fase = 0, distancia = menosMovimento ? 1 : 0;
+
+  fetch("assets/interlagos.json", { cache: "no-cache" }).then((r) => r.json()).then((dados) => {
+    pista = dados;
+    linha.setAttribute("d", dados.d);
+    fundo.setAttribute("d", dados.d);
+    comprimento = linha.getTotalLength();
+    linha.style.strokeDasharray = `${comprimento}`;
+    const g = $("#curvas"), ns = "http://www.w3.org/2000/svg";
+    curvasEls = dados.curvas.map((c) => {
+      const grupo = document.createElementNS(ns, "g");
+      grupo.setAttribute("class", "curva");
+      const ponto = document.createElementNS(ns, "circle");
+      ponto.setAttribute("class", "curva-ponto");
+      ponto.setAttribute("cx", c.x); ponto.setAttribute("cy", c.y); ponto.setAttribute("r", 6);
+      const nome = document.createElementNS(ns, "text");
+      nome.setAttribute("class", "curva-nome");
+
+      const dx = c.x - dados.w / 2, dy = c.y - dados.h / 2, n = Math.hypot(dx, dy) || 1;
+      nome.setAttribute("x", c.x + (dx / n) * 22); nome.setAttribute("y", c.y + (dy / n) * 22 + 6);
+      nome.setAttribute("text-anchor", dx > 0 ? "start" : "end");
+      nome.textContent = c.nome;
+      grupo.append(ponto, nome);
+      g.append(grupo);
+      return { el: grupo, frac: c.frac, nome: c.nome };
+    });
+    desenharVolta(true);
+    ligarVolta();
+  }).catch(() => {});
+
+  function distanciaNoTempo(f) {
+    const r = pista.ritmo;
+    if (!r) return f;
+    const x = f * (r.length - 1), i = Math.floor(x);
+    return i >= r.length - 1 ? 1 : r[i] + (r[i + 1] - r[i]) * (x - i);
+  }
+
+  let ultimoBalao = null;
+  function desenharVolta(forcar = false) {
+    if (!pista) return;
+    const p = distancia;
+    linha.style.strokeDashoffset = `${comprimento * (1 - p)}`;
+    const pt = linha.getPointAtLength(Math.min(comprimento * p, comprimento - 0.01));
+    carro.setAttribute("cx", pt.x); carro.setAttribute("cy", pt.y);
+    let atual = TXT[idioma].baloes.reta;
+    curvasEls.forEach((c) => {
+      const passou = p >= c.frac;
+      c.el.classList.toggle("passou", passou);
+      if (passou) atual = c.nome;
+    });
+    if (p > 0.985) atual = TXT[idioma].baloes.reta;
+    if (curvaAtual.textContent !== atual) curvaAtual.textContent = atual;
+    const fala = menosMovimento ? null : FALAS_VOLTA.find((f) => p >= f.de && p <= f.ate);
+    const texto = fala ? TXT[idioma].baloes[fala.chave] : "";
+    if (texto !== ultimoBalao || forcar) {
+      ultimoBalao = texto;
+      if (texto) balao.textContent = texto;
+      balao.classList.toggle("mostrar", !!texto);
+    }
+  }
+
+  let voltaVisivel = false, rafVolta = 0, ultimoTs = 0;
+  function quadroVolta(ts) {
+    const dt = ultimoTs ? Math.min(100, ts - ultimoTs) : 0;
+    ultimoTs = ts;
+    fase += dt;
+    if (fase > DURACAO_VOLTA + PAUSA_LINHA) fase = 0;
+    distancia = fase >= DURACAO_VOLTA ? 1 : distanciaNoTempo(fase / DURACAO_VOLTA);
+    desenharVolta();
+    rafVolta = requestAnimationFrame(quadroVolta);
+  }
+  function ligarVolta() {
+    const deveRodar = pista && voltaVisivel && !pausado && !menosMovimento && !document.hidden;
+    if (deveRodar && !rafVolta) { ultimoTs = 0; rafVolta = requestAnimationFrame(quadroVolta); }
+    if (!deveRodar && rafVolta) { cancelAnimationFrame(rafVolta); rafVolta = 0; }
+  }
+  document.addEventListener("visibilitychange", ligarVolta);
+
+  const mini = {
+    comb: 8.2, gap: 1.8, box: 300, boxParado: 0, bandeira: 0, tick: 0,
+    pneus: [84, 86, 81, 83], setor: 0,
+  };
+  const pneusEls = $$(".pneu"), setoresEls = $$(".setor");
+  const CORES_BANDEIRA = ["var(--amarelo)", "#3b82f6", "var(--verde)"];
+  let recursosVisivel = false;
+  function passoMini() {
+    if (!recursosVisivel || pausado || menosMovimento || document.hidden) return;
+    mini.tick += 1;
+
+    mini.comb = mini.comb <= 1.2 ? 9.6 : mini.comb - 0.3;
+    $("#m-comb").textContent = num(mini.comb);
+    $("#m-comb").style.color = mini.comb < 2 ? "var(--vermelho)" : "";
+    $("#m-comb-barra").style.width = `${(mini.comb / 10) * 100}%`;
+
+    pneusEls.forEach((el, i) => {
+      mini.pneus[i] = Math.max(70, Math.min(100, mini.pneus[i] + Math.round((Math.random() - 0.45) * 5)));
+      el.textContent = `${mini.pneus[i]}°`;
+      el.classList.toggle("frio", mini.pneus[i] < 78);
+      el.classList.toggle("quente", mini.pneus[i] > 93);
+    });
+
+    mini.gap = mini.gap <= 0.4 ? 2.4 : mini.gap - 0.1;
+    $("#m-gap").textContent = num(mini.gap);
+
+    if (mini.boxParado > 0) { mini.boxParado -= 1; if (!mini.boxParado) mini.box = 300; }
+    else { mini.box -= 25; if (mini.box <= 0) { mini.box = 0; mini.boxParado = 2; } }
+    $("#m-box").textContent = mini.box ? String(mini.box) : TXT[idioma].mini.boxAgora;
+    $("#m-box-barra").style.width = `${(mini.box / 300) * 100}%`;
+
+    if (mini.tick % 3 === 0) {
+      mini.bandeira = (mini.bandeira + 1) % 3;
+      $("#m-bandeira").style.background = CORES_BANDEIRA[mini.bandeira];
+      $("#m-bandeira-txt").textContent = TXT[idioma].mini.bandeiras[mini.bandeira];
+    }
+
+    const s = setoresEls[mini.setor];
+    s.classList.remove("roxo", "verde", "amarelo");
+    const sorteio = Math.random();
+    s.classList.add(sorteio < 0.25 ? "roxo" : sorteio < 0.7 ? "verde" : "amarelo");
+    mini.setor = (mini.setor + 1) % 3;
+    if (mini.setor === 0) setTimeout(() => setoresEls.forEach((e) => e.classList.remove("roxo", "verde", "amarelo")), 900);
+  }
+  setInterval(passoMini, 1000);
+
+  const abas = $$(".his-abas button"), paineisAba = $$(".his-aba");
+  let abaAtual = 0, abaManual = false, historicoVisivel = false, jaMostrou = false;
+  function contar() {
+    if (menosMovimento) return;
+    $$("[data-conta]").forEach((b) => {
+      const alvo = parseFloat(b.dataset.conta), t0 = performance.now();
+      const passo = (t) => {
+        const f = Math.min(1, (t - t0) / 1100);
+        b.textContent = formatarConta(b, alvo * (1 - Math.pow(1 - f, 3)));
+        if (f < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    });
+  }
+  function mostrarAba(i) {
+    abaAtual = i;
+    abas.forEach((b, j) => b.setAttribute("aria-selected", String(j === i)));
+    paineisAba.forEach((pn, j) => pn.classList.toggle("ativa", j === i));
+    if (paineisAba[i].dataset.aba === "perfil") contar();
+  }
+  abas.forEach((b, i) => b.addEventListener("click", () => { abaManual = true; mostrarAba(i); }));
+  setInterval(() => {
+    if (!historicoVisivel || abaManual || pausado || menosMovimento || document.hidden) return;
+    mostrarAba((abaAtual + 1) % abas.length);
+  }, 5500);
+
+  const naTela = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+  const secVolta = $(".volta"), secRecursos = $(".recursos"), secHistorico = $(".historico");
+  function conferirTela() {
+    recursosVisivel = naTela(secRecursos);
+    historicoVisivel = naTela(secHistorico);
+    if (historicoVisivel && !jaMostrou) { jaMostrou = true; mostrarAba(0); }
+    const v = naTela(secVolta);
+    if (v !== voltaVisivel) { voltaVisivel = v; ligarVolta(); }
+  }
+
+  const topo = $("#topo");
+  const abertura = $(".abertura");
+  const janela = $(".vitrine-janela");
+  const vitrine = $(".vitrine");
+  const falas = $$(".fala");
+  const promessa = $$(".promessa-frase span");
+
+  let pedido = false;
+  function aoRolar() {
+    pedido = false;
+    conferirTela();
+    topo.classList.toggle("rolou", scrollY > 10);
+    topo.classList.toggle("rolou-cta", abertura.getBoundingClientRect().bottom < innerHeight * 0.35);
+    if (menosMovimento) return;
+
+    const r = vitrine.getBoundingClientRect();
+    janela.style.setProperty("--p", Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.95))).toFixed(3));
+
+    falas.forEach((li) => li.classList.toggle("apareceu", li.getBoundingClientRect().top < innerHeight * 0.85));
+    promessa.forEach((s, i) => s.classList.toggle("apareceu", s.getBoundingClientRect().top < innerHeight * (0.82 - i * 0.07)));
+  }
+  addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(aoRolar); } }, { passive: true });
+  addEventListener("resize", aoRolar);
+
+  let salvo = null;
+  try { salvo = localStorage.getItem("rc-idioma"); } catch {  }
+  const inicial = salvo || ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
+  if (inicial === "en") aplicarIdioma("en");
+  aoRolar();
+})();
