@@ -260,13 +260,19 @@
   ];
   const DURACAO_VOLTA = 22000, PAUSA_LINHA = 1400;
   let fase = 0, distancia = menosMovimento ? 1 : 0;
+  const PONTOS = 600;
+  let pontosPista = [];
 
   fetch("assets/interlagos.json", { cache: "no-cache" }).then((r) => r.json()).then((dados) => {
     pista = dados;
-    linha.setAttribute("d", dados.d);
     fundo.setAttribute("d", dados.d);
-    comprimento = linha.getTotalLength();
-    linha.style.strokeDasharray = `${comprimento}`;
+    comprimento = fundo.getTotalLength();
+
+    pontosPista = [];
+    for (let i = 0; i <= PONTOS; i++) {
+      const q = fundo.getPointAtLength((comprimento * i) / PONTOS);
+      pontosPista.push(`${q.x.toFixed(1)} ${q.y.toFixed(1)}`);
+    }
     const g = $("#curvas"), ns = "http://www.w3.org/2000/svg";
     curvasEls = dados.curvas.map((c) => {
       const grupo = document.createElementNS(ns, "g");
@@ -300,8 +306,9 @@
   function desenharVolta(forcar = false) {
     if (!pista) return;
     const p = distancia;
-    linha.style.strokeDashoffset = `${comprimento * (1 - p)}`;
-    const pt = linha.getPointAtLength(Math.min(comprimento * p, comprimento - 0.01));
+    const pt = fundo.getPointAtLength(Math.min(comprimento * p, comprimento - 0.01));
+    const ate = Math.floor(p * PONTOS);
+    linha.setAttribute("d", p <= 0 ? "" : `M${pontosPista.slice(0, ate + 1).join(" L")} L${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`);
     carro.setAttribute("cx", pt.x); carro.setAttribute("cy", pt.y);
     let atual = TXT[idioma].baloes.reta;
     curvasEls.forEach((c) => {
