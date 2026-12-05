@@ -435,7 +435,10 @@
     if (menosMovimento) return;
 
     const r = vitrine.getBoundingClientRect();
-    janela.style.setProperty("--p", Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.95))).toFixed(3));
+    const prog = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.95)));
+    janela.style.setProperty("--p", prog.toFixed(3));
+
+    janela.classList.toggle("pronta", prog >= 0.995);
 
     falas.forEach((li) => li.classList.toggle("apareceu", li.getBoundingClientRect().top < innerHeight * 0.85));
     promessa.forEach((s, i) => s.classList.toggle("apareceu", s.getBoundingClientRect().top < innerHeight * (0.82 - i * 0.07)));

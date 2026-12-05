@@ -136,8 +136,8 @@ section { position: relative; }
   box-shadow: 0 50px 120px -40px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255,255,255,.03);
   transform: rotateX(calc((1 - var(--p)) * 22deg)) scale(calc(.78 + var(--p) * .22)) translateY(calc((1 - var(--p)) * 30px));
   transform-origin: 50% 0%;
-  will-change: transform;
 }
+.vitrine-janela.pronta { transform: none; }
 .janela-barra { display: flex; gap: 7px; padding: 11px 14px; background: #0d0f13; border-bottom: 1px solid var(--linha); }
 .janela-barra i { width: 11px; height: 11px; border-radius: 50%; background: #2c323c; }
 .vitrine-janela img { width: 100%; height: auto; }
