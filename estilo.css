@@ -222,6 +222,7 @@ section { position: relative; }
 #carro { fill: #fff; stroke: var(--vermelho); stroke-width: 4; }
 .curva-ponto { fill: var(--asfalto); stroke: var(--giz-3); stroke-width: 2; transition: fill .3s, stroke .3s; }
 .curva-nome { fill: var(--giz-3); font-size: 19px; font-family: var(--letra); transition: fill .3s; }
+.curva-guia { fill: none; stroke: var(--giz-3); stroke-width: 1.5; }
 .curva.passou .curva-ponto { fill: var(--vermelho); stroke: var(--vermelho); }
 .curva.passou .curva-nome { fill: var(--giz); }
 .balao {

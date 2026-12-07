@@ -258,7 +258,7 @@
     { de: 0.62, ate: 0.72, chave: "setor" },
     { de: 0.86, ate: 0.97, chave: "box" },
   ];
-  const DURACAO_VOLTA = 22000, PAUSA_LINHA = 1400;
+  const DURACAO_VOLTA = 22000;
   let fase = 0, distancia = menosMovimento ? 1 : 0;
   const PONTOS = 600;
   let pontosPista = [];
@@ -283,10 +283,15 @@
       const nome = document.createElementNS(ns, "text");
       nome.setAttribute("class", "curva-nome");
 
-      const dx = c.x - dados.w / 2, dy = c.y - dados.h / 2, n = Math.hypot(dx, dy) || 1;
-      nome.setAttribute("x", c.x + (dx / n) * 22); nome.setAttribute("y", c.y + (dy / n) * 22 + 6);
-      nome.setAttribute("text-anchor", dx > 0 ? "start" : "end");
+      nome.setAttribute("x", c.tx); nome.setAttribute("y", c.ty + 6);
+      nome.setAttribute("text-anchor", "middle");
       nome.textContent = c.nome;
+      if (c.guia) {
+        const guia = document.createElementNS(ns, "path");
+        guia.setAttribute("class", "curva-guia");
+        guia.setAttribute("d", `M${c.x} ${c.y} H${c.guia}`);
+        grupo.append(guia);
+      }
       grupo.append(ponto, nome);
       g.append(grupo);
       return { el: grupo, frac: c.frac, nome: c.nome };
@@ -332,8 +337,8 @@
     const dt = ultimoTs ? Math.min(100, ts - ultimoTs) : 0;
     ultimoTs = ts;
     fase += dt;
-    if (fase > DURACAO_VOLTA + PAUSA_LINHA) fase = 0;
-    distancia = fase >= DURACAO_VOLTA ? 1 : distanciaNoTempo(fase / DURACAO_VOLTA);
+    fase %= DURACAO_VOLTA;
+    distancia = distanciaNoTempo(fase / DURACAO_VOLTA);
     desenharVolta();
     rafVolta = requestAnimationFrame(quadroVolta);
   }
