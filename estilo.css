@@ -97,6 +97,7 @@ section { position: relative; }
   font-size: clamp(44px, 8.4vw, 112px); font-stretch: 75%; letter-spacing: -0.015em; line-height: 1;
   display: flex; flex-direction: column; align-items: center; gap: .08em;
 }
+.titulo-abertura > span:first-child { display: block; text-wrap: balance; }  /* celular: "Seu engenheiro / no rádio," */
 .linha-assunto { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .22em; }
 .transmissao {
   display: inline-flex; align-items: center; gap: .28em;
