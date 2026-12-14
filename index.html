@@ -45,7 +45,7 @@
   </header>
 
   <main id="conteudo">
-
+    
     <section class="abertura" id="baixar">
       <h1 class="titulo-abertura">
         <span data-i18n="hero.linha1">Seu engenheiro no rádio,</span>
@@ -58,11 +58,22 @@
       </h1>
       <p class="sub-abertura" data-i18n="hero.sub">Ele acompanha a sua corrida no Automobilista 2 e fala só o que importa, na hora certa. Em português ou inglês, de graça e sem internet.</p>
       <div class="cta">
-        <a class="botao botao-grande" id="link-baixar" href="https://github.com/radiochefe/radio-chefe/releases/latest/download/RadioChefe-Setup.exe">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span data-i18n="baixar.longo">Baixar o Rádio Chefe</span>
-        </a>
+        <div class="botoes-baixar">
+          <a class="botao botao-grande" href="https://apps.microsoft.com/detail/9MXGZ9KZL4V8">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z" fill="currentColor"/></svg>
+            <span data-i18n="baixar.loja">Baixar na Microsoft Store</span>
+          </a>
+          <a class="botao botao-grande botao-sec" id="link-baixar" href="https://github.com/radiochefe/radio-chefe/releases/latest/download/RadioChefe-Setup.exe">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="baixar.direto">Baixar direto do site</span>
+          </a>
+        </div>
         <p class="cta-nota" data-i18n="baixar.nota">Para o Automobilista 2, no Windows 11 e 10 (64 bits). Grátis, sem cadastro.</p>
+        <ul class="baixar-dif">
+          <li><b data-i18n="baixar.dif1t">Microsoft Store:</b> <span data-i18n="baixar.dif1">Instala sem nenhum aviso do Windows, com a assinatura da Microsoft. Recebe as versões novas a cada poucos dias, já testadas.</span></li>
+          <li><b data-i18n="baixar.dif2t">Direto do site:</b> <span data-i18n="baixar.dif2">Recebe cada versão nova na hora. O Windows pode mostrar um aviso azul (ou bloquear, se o Controle Inteligente de Aplicativos estiver ligado) só porque o arquivo não tem assinatura paga.</span></li>
+          <li data-i18n="baixar.dif3">O programa é o mesmo nos dois, com o mesmo código aberto. Escolha um jeito só e fique nele.</li>
+        </ul>
         <a class="link-ouvir" href="#ouvir" data-i18n="hero.ouvir">Ouvir como ele fala</a>
       </div>
       <button class="pausar" type="button" id="pausar" aria-pressed="false">
@@ -71,6 +82,7 @@
       </button>
     </section>
 
+    
     <section class="vitrine" data-cena="vitrine" aria-label="Painel do Rádio Chefe">
       <div class="vitrine-palco">
         <figure class="vitrine-janela">
@@ -81,6 +93,7 @@
       </div>
     </section>
 
+    
     <section class="ouvir" id="ouvir">
       <div class="largura">
         <h2 data-i18n="ouvir.titulo">Ele fala como um engenheiro de verdade</h2>
@@ -119,7 +132,7 @@
               <p data-i18n="ouvir.f6">Box nesta volta. Quatro pneus e doze litros.</p>
             </li>
           </ol>
-
+          
           <aside class="aovivo" id="aovivo" aria-label="Ao vivo" data-i18n-aria="av.titulo">
             <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i>
               <button class="av-fechar" type="button" id="av-fechar" aria-label="Fechar" data-i18n-aria="av.fechar">&times;</button></div>
@@ -140,6 +153,7 @@
       </div>
     </section>
 
+    
     <section class="volta" aria-labelledby="volta-titulo">
       <div class="volta-palco">
         <div class="volta-texto">
@@ -159,6 +173,7 @@
       </div>
     </section>
 
+    
     <section class="recursos" id="recursos">
       <div class="largura">
         <h2 data-i18n="rec.titulo">O que ele acompanha por você</h2>
@@ -179,6 +194,7 @@
       </div>
     </section>
 
+    
     <section class="historico" id="historico">
       <div class="largura dividido historico-grade">
         <div>
@@ -241,6 +257,7 @@
       </div>
     </section>
 
+    
     <section class="comandos">
       <div class="largura dividido">
         <div>
@@ -259,6 +276,7 @@
       </div>
     </section>
 
+    
     <section class="calado">
       <div class="largura dividido">
         <div>
@@ -272,6 +290,7 @@
       </div>
     </section>
 
+    
     <section class="promessa">
       <div class="largura">
         <p class="promessa-frase">
@@ -283,6 +302,7 @@
       </div>
     </section>
 
+    
     <section class="instalar" id="instalar">
       <div class="largura">
         <h2 data-i18n="ins.titulo">Pronto em três passos</h2>
@@ -292,8 +312,8 @@
             <p data-i18n="ins.d1">Já vem tudo dentro: a voz, o reconhecimento de voz e o painel. Não precisa instalar mais nada nem ser administrador.</p>
           </li>
           <li>
-            <h3 data-i18n="ins.t2">Se o Windows avisar, siga em frente</h3>
-            <p data-i18n="ins.d2">Programa novo e sem assinatura paga ganha o aviso azul do Windows. Clique em "Mais informações" e depois em "Executar assim mesmo".</p>
+            <h3 data-i18n="ins.t2">Baixou direto e o Windows avisou?</h3>
+            <p data-i18n="ins.d2">Pela Microsoft Store não tem aviso. No download direto, o Windows mostra um aviso azul: clique em "Mais informações" e depois em "Executar assim mesmo". Se aparecer "Controle Inteligente de Aplicativos bloqueou", instale pela Store.</p>
           </li>
           <li>
             <h3 data-i18n="ins.t3">Ligue a telemetria no jogo</h3>
@@ -303,6 +323,7 @@
       </div>
     </section>
 
+    
     <section class="faq" id="perguntas">
       <div class="largura estreita">
         <h2 data-i18n="faq.titulo">Perguntas frequentes</h2>
@@ -311,19 +332,31 @@
         <details><summary data-i18n="faq.p3">Precisa de internet?</summary><p data-i18n="faq.r3">Não. A voz e o reconhecimento de comandos rodam no seu PC. A internet só é usada para baixar atualizações (dá para desligar) e para mandar um feedback, se você quiser.</p></details>
         <details><summary data-i18n="faq.p4">Pesa no jogo?</summary><p data-i18n="faq.r4">Ele roda com prioridade baixa e usa pouco processador, para não roubar quadros do jogo.</p></details>
         <details><summary data-i18n="faq.p5">Preciso de um headset?</summary><p data-i18n="faq.r5">É o recomendado: com fone e microfone, o microfone não ouve o jogo nem os seus amigos e os comandos funcionam melhor.</p></details>
-        <details><summary data-i18n="faq.p6">O antivírus reclamou. É seguro?</summary><p data-i18n="faq.r6">Programas novos sem assinatura paga às vezes levam alarme falso. O código é aberto e cada versão tem o código de conferência publicado na página de download.</p></details>
+        <details><summary data-i18n="faq.p6">O antivírus reclamou. É seguro?</summary><p data-i18n="faq.r6">Pela Microsoft Store, o Rádio Chefe vem com a assinatura da Microsoft e passou pela análise dela: instala sem aviso. O download direto do site não tem assinatura paga, por isso às vezes leva alarme falso. O programa é o mesmo nos dois, o código é aberto e cada versão tem o código de conferência publicado na página de download.</p></details>
         <details><summary data-i18n="faq.p7">Achei um erro. Como aviso?</summary><p data-i18n="faq.r7">Pela tela Feedback do próprio programa: escreva, confira o que vai e clique em Enviar. Sem cadastro e sem conta.</p></details>
       </div>
     </section>
 
+    
     <section class="final">
       <img src="assets/logo.svg" alt="" width="72" height="72">
       <h2 data-i18n="fim.titulo">Bora para a pista</h2>
-      <a class="botao botao-grande" href="https://github.com/radiochefe/radio-chefe/releases/latest/download/RadioChefe-Setup.exe">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-i18n="baixar.longo">Baixar o Rádio Chefe</span>
-      </a>
+      <div class="botoes-baixar">
+        <a class="botao botao-grande" href="https://apps.microsoft.com/detail/9MXGZ9KZL4V8">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z" fill="currentColor"/></svg>
+          <span data-i18n="baixar.loja">Baixar na Microsoft Store</span>
+        </a>
+        <a class="botao botao-grande botao-sec" href="https://github.com/radiochefe/radio-chefe/releases/latest/download/RadioChefe-Setup.exe">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="baixar.direto">Baixar direto do site</span>
+        </a>
+      </div>
       <p class="cta-nota" data-i18n="baixar.nota">Para o Automobilista 2, no Windows 11 e 10 (64 bits). Grátis, sem cadastro.</p>
+      <ul class="baixar-dif">
+        <li><b data-i18n="baixar.dif1t">Microsoft Store:</b> <span data-i18n="baixar.dif1">Instala sem nenhum aviso do Windows, com a assinatura da Microsoft. Recebe as versões novas a cada poucos dias, já testadas.</span></li>
+        <li><b data-i18n="baixar.dif2t">Direto do site:</b> <span data-i18n="baixar.dif2">Recebe cada versão nova na hora. O Windows pode mostrar um aviso azul (ou bloquear, se o Controle Inteligente de Aplicativos estiver ligado) só porque o arquivo não tem assinatura paga.</span></li>
+        <li data-i18n="baixar.dif3">O programa é o mesmo nos dois, com o mesmo código aberto. Escolha um jeito só e fique nele.</li>
+      </ul>
     </section>
   </main>
 
@@ -331,7 +364,7 @@
     <div class="largura rodape-grade">
       <p data-i18n="rod.feito">Feito no Brasil, por quem corre no simulador.</p>
       <p data-i18n="rod.creditos">Inspirado no Crew Chief (licença MIT). Voz: Piper. Reconhecimento de voz: Vosk.</p>
-      <p><a href="https://github.com/radiochefe/radio-chefe" data-i18n="rod.codigo">Código no GitHub</a></p>
+      <p><a href="https://github.com/radiochefe/radio-chefe" data-i18n="rod.codigo">Código no GitHub</a> · <a href="privacidade.html" data-i18n="rod.privacidade">Privacidade</a></p>
     </div>
   </footer>
 

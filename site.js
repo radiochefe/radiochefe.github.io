@@ -6,12 +6,18 @@
   const menosMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
+
+
   const EN = {
     "pular": "Skip to content",
     "nav.ouvir": "Listen", "nav.recursos": "What it does", "nav.instalar": "Install", "nav.perguntas": "FAQ",
     "marca": "Radio Chef",
     "baixar.curto": "Download", "baixar.longo": "Download Radio Chef",
     "baixar.nota": "For Automobilista 2, on Windows 11 and 10 (64-bit). Free, no sign-up.",
+    "baixar.loja": "Get it from Microsoft Store", "baixar.direto": "Download from the website",
+    "baixar.dif1t": "Microsoft Store:", "baixar.dif1": "Installs with no Windows warning, signed by Microsoft. Gets new versions every few days, already tested.",
+    "baixar.dif2t": "From the website:", "baixar.dif2": "Gets every new version right away. Windows may show a blue warning (or block it, if Smart App Control is on) only because the file has no paid signature.",
+    "baixar.dif3": "It is the same program either way, with the same open code. Pick one and stick with it.",
     "hero.linha1": "Your engineer on the radio,", "hero.linha2": "talking about",
     "hero.sub": "It follows your race in Automobilista 2 and says only what matters, right when it matters. In English or Portuguese, free and fully offline.",
     "hero.ouvir": "Hear how it sounds", "pausar": "Pause animation",
@@ -64,7 +70,7 @@
     "pro.lead": "No account, no ads, no tracking. Your races, recordings and reports stay on your computer. Only the feedback you choose to send ever leaves it.",
     "ins.titulo": "Ready in three steps",
     "ins.t1": "Download and install", "ins.d1": "Everything is included: the voice, speech recognition and the dashboard. Nothing else to install, no admin rights needed.",
-    "ins.t2": "If Windows warns you, carry on", "ins.d2": "New programs without a paid signature get the blue Windows warning. Click \"More info\" and then \"Run anyway\".",
+    "ins.t2": "Downloaded directly and Windows warned you?", "ins.d2": "The Microsoft Store version has no warning. With the direct download, Windows shows a blue warning: click \"More info\" and then \"Run anyway\". If it says \"Smart App Control blocked\", install from the Store.",
     "ins.t3": "Turn on telemetry in the game", "ins.d3": "In Automobilista 2: Options, System, Shared Memory, \"Project CARS 2\". Open Radio Chef, press \"Turn on the radio\" and hit the track.",
     "faq.titulo": "Frequently asked questions",
     "faq.p1": "Which games work?", "faq.r1": "Automobilista 2 for now. Other sims may come later.",
@@ -72,12 +78,12 @@
     "faq.p3": "Does it need internet?", "faq.r3": "No. The voice and command recognition run on your PC. Internet is only used to download updates (you can turn that off) and to send feedback, if you want to.",
     "faq.p4": "Does it hurt game performance?", "faq.r4": "It runs at low priority and uses very little CPU, so it does not steal frames from the game.",
     "faq.p5": "Do I need a headset?", "faq.r5": "It is recommended: with headphones and a mic, the microphone does not pick up the game or your friends and commands work better.",
-    "faq.p6": "My antivirus complained. Is it safe?", "faq.r6": "New programs without a paid signature sometimes get false alarms. The code is open and every release has its checksum published on the download page.",
+    "faq.p6": "My antivirus complained. Is it safe?", "faq.r6": "From the Microsoft Store, Radio Chef comes signed by Microsoft and has passed its review: it installs with no warning. The direct download from the website has no paid signature, so it sometimes gets false alarms. It is the same program either way, the code is open and every release has its checksum published on the download page.",
     "faq.p7": "I found a bug. How do I report it?", "faq.r7": "From the Feedback screen in the program: write it, check what is sent and click Send. No sign-up, no account.",
     "fim.titulo": "Let's hit the track",
     "rod.feito": "Made in Brazil, by sim racers.",
     "rod.creditos": "Inspired by Crew Chief (MIT license). Voice: Piper. Speech recognition: Vosk.",
-    "rod.codigo": "Code on GitHub",
+    "rod.codigo": "Code on GitHub", "rod.privacidade": "Privacy",
   };
   const TXT = {
     pt: {
@@ -127,10 +133,11 @@
     $(".aviso-idioma").hidden = l !== "en";
     $("#assunto").textContent = TXT[l].assuntos[iAssunto % TXT[l].assuntos.length];
     $("span", botaoPausar).textContent = pausado ? TXT[l].retomar : TXT[l].pausar;
-    try { localStorage.setItem("rc-idioma", l); } catch {  }
+    try { localStorage.setItem("rc-idioma", l); } catch {   }
     desenharVolta(true);
   }
   $$(".idioma button").forEach((b) => b.addEventListener("click", () => aplicarIdioma(b.dataset.lang)));
+
 
   let iAssunto = 0, pausado = false;
   const assunto = $("#assunto");
@@ -152,6 +159,7 @@
     $("span", botaoPausar).textContent = pausado ? TXT[idioma].retomar : TXT[idioma].pausar;
     ligarVolta();
   });
+
 
   const aovivo = $("#aovivo"), chat = $("#av-chat");
   const audio = new Audio();
@@ -249,6 +257,7 @@
   }
   $$(".fala[data-audio]").forEach((li) => $(".play", li).addEventListener("click", () => falar(li)));
 
+
   let pista = null, comprimento = 0, curvasEls = [];
   const linha = $("#pista-linha"), fundo = $("#pista-fundo"), carro = $("#carro"), balao = $("#balao");
   const curvaAtual = $("#curva-atual");
@@ -267,6 +276,7 @@
     pista = dados;
     fundo.setAttribute("d", dados.d);
     comprimento = fundo.getTotalLength();
+
 
     pontosPista = [];
     for (let i = 0; i <= PONTOS; i++) {
@@ -299,6 +309,7 @@
     desenharVolta(true);
     ligarVolta();
   }).catch(() => {});
+
 
   function distanciaNoTempo(f) {
     const r = pista.ritmo;
@@ -349,6 +360,7 @@
   }
   document.addEventListener("visibilitychange", ligarVolta);
 
+
   const mini = {
     comb: 8.2, gap: 1.8, box: 300, boxParado: 0, bandeira: 0, tick: 0,
     pneus: [84, 86, 81, 83], setor: 0,
@@ -395,6 +407,7 @@
   }
   setInterval(passoMini, 1000);
 
+
   const abas = $$(".his-abas button"), paineisAba = $$(".his-aba");
   let abaAtual = 0, abaManual = false, historicoVisivel = false, jaMostrou = false;
   function contar() {
@@ -421,6 +434,7 @@
     mostrarAba((abaAtual + 1) % abas.length);
   }, 5500);
 
+
   const naTela = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
   const secVolta = $(".volta"), secRecursos = $(".recursos"), secHistorico = $(".historico");
   function conferirTela() {
@@ -430,6 +444,7 @@
     const v = naTela(secVolta);
     if (v !== voltaVisivel) { voltaVisivel = v; ligarVolta(); }
   }
+
 
   const topo = $("#topo");
   const abertura = $(".abertura");
@@ -458,8 +473,10 @@
   addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(aoRolar); } }, { passive: true });
   addEventListener("resize", aoRolar);
 
+
+
   let salvo = null;
-  try { salvo = localStorage.getItem("rc-idioma"); } catch {  }
+  try { salvo = localStorage.getItem("rc-idioma"); } catch {   }
   const inicial = salvo || ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
   if (inicial === "en") aplicarIdioma("en");
   aoRolar();
