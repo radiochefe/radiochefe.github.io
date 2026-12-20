@@ -13,9 +13,16 @@
   <meta property="og:title" content="Rádio Chefe: engenheiro de corrida por voz para o Automobilista 2">
   <meta property="og:description" content="Um engenheiro de corrida que fala com você no rádio durante as corridas do Automobilista 2. Em português, de graça e sem internet.">
   <meta property="og:url" content="https://radiochefe.github.io/">
-  <meta property="og:image" content="https://radiochefe.github.io/assets/painel.webp">
+  
+  <meta property="og:image" content="https://radiochefe.github.io/assets/compartilhar.jpg">
+  <meta property="og:image:secure_url" content="https://radiochefe.github.io/assets/compartilhar.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rádio Chefe: seu engenheiro de corrida no rádio. Português, grátis e sem internet.">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://radiochefe.github.io/assets/compartilhar.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rádio Chefe","alternateName":"Radio Chef","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","inLanguage":["pt-BR","en"],"description":"Engenheiro de corrida por voz para o Automobilista 2 (AMS2), em português, de graça e sem internet.","url":"https://radiochefe.github.io/","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="estilo.css">
@@ -360,11 +367,44 @@
     </section>
   </main>
 
+  
   <footer class="rodape">
     <div class="largura rodape-grade">
-      <p data-i18n="rod.feito">Feito no Brasil, por quem corre no simulador.</p>
-      <p data-i18n="rod.creditos">Inspirado no Crew Chief (licença MIT). Voz: Piper. Reconhecimento de voz: Vosk.</p>
-      <p><a href="https://github.com/radiochefe/radio-chefe" data-i18n="rod.codigo">Código no GitHub</a> · <a href="privacidade.html" data-i18n="rod.privacidade">Privacidade</a></p>
+      <div class="rodape-marca">
+        <a class="marca" href="#" aria-label="Rádio Chefe, início">
+          <img src="assets/logo.svg" alt="" width="34" height="34">
+          <span data-i18n="marca">Rádio Chefe</span>
+        </a>
+        <p data-i18n="rod.frase">Seu engenheiro de corrida no rádio, durante as corridas do Automobilista 2. Em português ou inglês, de graça e sem internet.</p>
+        <div class="rodape-botoes">
+          <a class="botao botao-pequeno" href="https://apps.microsoft.com/detail/9MXGZ9KZL4V8" data-i18n="rod.store">Microsoft Store</a>
+          <a class="botao botao-pequeno botao-sec" href="https://github.com/radiochefe/radio-chefe/releases/latest/download/RadioChefe-Setup.exe" data-i18n="rod.direto">Baixar direto</a>
+        </div>
+      </div>
+      <nav class="rodape-col" aria-labelledby="rod-site">
+        <h3 id="rod-site" data-i18n="rod.site">No site</h3>
+        <ul>
+          <li><a href="#ouvir" data-i18n="nav.ouvir">Ouvir</a></li>
+          <li><a href="#recursos" data-i18n="nav.recursos">O que ele faz</a></li>
+          <li><a href="#historico" data-i18n="nav.historico">Estatísticas</a></li>
+          <li><a href="#instalar" data-i18n="nav.instalar">Instalar</a></li>
+          <li><a href="#perguntas" data-i18n="nav.perguntas">Perguntas</a></li>
+        </ul>
+      </nav>
+      <nav class="rodape-col" aria-labelledby="rod-projeto">
+        <h3 id="rod-projeto" data-i18n="rod.projeto">Projeto</h3>
+        <ul>
+          <li><a href="https://github.com/radiochefe/radio-chefe" data-i18n="rod.codigo">Código no GitHub</a></li>
+          <li><a href="https://github.com/radiochefe/radio-chefe/releases" data-i18n="rod.versoes">Versões e novidades</a></li>
+          <li><a href="https://github.com/radiochefe/radio-chefe/blob/main/SECURITY.md" data-i18n="rod.seguranca">Segurança</a></li>
+          <li><a href="privacidade.html" data-i18n="rod.privacidade">Privacidade</a></li>
+          <li><a href="https://github.com/radiochefe/radio-chefe/issues" data-i18n="rod.problema">Relatar um problema</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="largura rodape-base">
+      <p>© 2026 <span data-i18n="marca">Rádio Chefe</span> · <span data-i18n="rod.feito">Feito no Brasil, por quem corre no simulador.</span> · <span data-i18n="rod.creditos">Voz: Piper · Reconhecimento de voz: Vosk.</span></p>
+      <button class="voltar-topo" type="button" id="voltar-topo"><span aria-hidden="true">↑</span> <b data-i18n="rod.topo">Voltar ao topo</b></button>
     </div>
   </footer>
 
