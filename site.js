@@ -64,6 +64,20 @@
 		"his.l5": "Your record at every track, with a map of your best lap",
 		"his.l6": "Charts and sectors for any driver in the race, not just you",
 		"his.l7": "See how much space it uses and clear old months with one click",
+		"gra.titulo": "See where the time is",
+		"gra.lead": "After the race, the dashboard shows what happened lap by lap, on track and on the car.",
+		"gra.t1": "Driver comparison",
+		"gra.d1": "The track takes the colour of whoever was faster in each stretch, and the bars say by how much.",
+		"gra.t2": "Lap against lap",
+		"gra.d2": "Pick two laps and see, corner by corner, where one beat the other.",
+		"gra.t3": "Tyres and damage",
+		"gra.d3": "Temperature, pressure and life of each tyre, brakes and what broke, on every lap.",
+		"gra.t4": "Throttle and brake",
+		"gra.d4": "Where you braked and where you got back on the throttle, one lap below the other.",
+		"gra.a.pilotos": "Interlagos track map painted with the colour of whoever was faster in each stretch, with the gain in each corner beside it",
+		"gra.a.voltas": "Two laps side by side, with the time gained or lost in each corner",
+		"gra.a.pneus": "Car seen from above, with the temperature, pressure and life of each tyre",
+		"gra.a.pedais": "Throttle and brake chart for two laps, one below the other",
 		"his.a1": "Profile",
 		"his.a2": "History",
 		"his.a3": "Stats",
@@ -272,6 +286,9 @@
 		});
 		$$("[data-conta]").forEach((b) => {
 			b.textContent = formatarConta(b, parseFloat(b.dataset.conta));
+		});
+		$$(".gra-palco img").forEach((im) => {
+			im.src = `assets/${l === "en" ? "en/" : ""}grafico-${im.dataset.foto}.webp`;
 		});
 		document.documentElement.lang = l === "en" ? "en" : "pt-BR";
 		document.title = l === "en" ? "Radio Chef: voice race engineer for Automobilista 2" : PT_TITULO;
@@ -634,6 +651,32 @@
 		if (!historicoVisivel || abaManual || pausado || menosMovimento || document.hidden) return;
 		mostrarAba((abaAtual + 1) % abas.length);
 	}, 5500);
+	const graBotoes = $$(".gra-lista button"), graFotos = $$(".gra-palco img");
+	function mostrarGrafico(b) {
+		graBotoes.forEach((x) => {
+			const e = x === b;
+			x.setAttribute("aria-selected", String(e));
+			x.tabIndex = e ? 0 : -1;
+		});
+		graFotos.forEach((im) => im.classList.toggle("ativa", im.dataset.foto === b.dataset.foto));
+		$("#gra-foto").setAttribute("aria-labelledby", b.id);
+	}
+	graBotoes.forEach((b, i) => {
+		b.addEventListener("click", () => mostrarGrafico(b));
+		b.addEventListener("keydown", (e) => {
+			const d = {
+				ArrowDown: 1,
+				ArrowRight: 1,
+				ArrowUp: -1,
+				ArrowLeft: -1
+			}[e.key];
+			if (!d) return;
+			e.preventDefault();
+			const n = graBotoes[(i + d + graBotoes.length) % graBotoes.length];
+			mostrarGrafico(n);
+			n.focus();
+		});
+	});
 	const naTela = (el) => {
 		const r = el.getBoundingClientRect();
 		return r.bottom > 0 && r.top < innerHeight;

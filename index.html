@@ -265,6 +265,39 @@
     </section>
 
     
+    <section class="graficos" id="graficos">
+      <div class="largura">
+        <h2 data-i18n="gra.titulo">Veja onde está o tempo</h2>
+        <p class="lead" data-i18n="gra.lead">Depois da corrida, o painel mostra volta por volta o que aconteceu, na pista e no carro.</p>
+        <div class="gra-grade">
+          <div class="gra-lista" role="tablist" aria-orientation="vertical" data-i18n-aria="gra.titulo" aria-label="Veja onde está o tempo">
+            <button type="button" role="tab" id="gra-t-pilotos" aria-controls="gra-foto" aria-selected="true" data-foto="pilotos">
+              <b data-i18n="gra.t1">Comparativo de pilotos</b>
+              <span data-i18n="gra.d1">A pista fica com a cor de quem passou mais rápido em cada trecho, e as barras dizem quanto.</span></button>
+            <button type="button" role="tab" id="gra-t-voltas" aria-controls="gra-foto" aria-selected="false" tabindex="-1" data-foto="voltas">
+              <b data-i18n="gra.t2">Volta contra volta</b>
+              <span data-i18n="gra.d2">Escolha duas voltas e veja, curva a curva, onde uma ganhou da outra.</span></button>
+            <button type="button" role="tab" id="gra-t-pneus" aria-controls="gra-foto" aria-selected="false" tabindex="-1" data-foto="pneus">
+              <b data-i18n="gra.t3">Pneus e danos</b>
+              <span data-i18n="gra.d3">Temperatura, pressão e vida de cada pneu, freios e o que quebrou, em cada volta.</span></button>
+            <button type="button" role="tab" id="gra-t-pedais" aria-controls="gra-foto" aria-selected="false" tabindex="-1" data-foto="pedais">
+              <b data-i18n="gra.t4">Acelerador e freio</b>
+              <span data-i18n="gra.d4">Onde você freou e onde voltou a acelerar, uma volta embaixo da outra.</span></button>
+          </div>
+          <div class="gra-janela" id="gra-foto" role="tabpanel" aria-labelledby="gra-t-pilotos">
+            <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="gra-palco">
+              <img data-foto="pilotos" class="ativa" src="assets/grafico-pilotos.webp" width="1470" height="1023" loading="lazy" alt="Mapa de Interlagos pintado com a cor de quem foi mais rápido em cada trecho, com o ganho em cada curva ao lado" data-i18n-alt="gra.a.pilotos">
+              <img data-foto="voltas" src="assets/grafico-voltas.webp" width="1470" height="1048" loading="lazy" alt="Duas voltas lado a lado, com o tempo ganho ou perdido em cada curva" data-i18n-alt="gra.a.voltas">
+              <img data-foto="pneus" src="assets/grafico-pneus.webp" width="1470" height="1134" loading="lazy" alt="Desenho do carro visto de cima, com temperatura, pressão e vida de cada pneu" data-i18n-alt="gra.a.pneus">
+              <img data-foto="pedais" src="assets/grafico-pedais.webp" width="1470" height="730" loading="lazy" alt="Gráfico do acelerador e do freio em duas voltas, uma embaixo da outra" data-i18n-alt="gra.a.pedais">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
     <section class="comandos">
       <div class="largura dividido">
         <div>

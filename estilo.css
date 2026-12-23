@@ -1255,6 +1255,92 @@ summary:hover:after {
   background: var(--amarelo);
 }
 
+.graficos {
+  padding: 12vh 0;
+}
+
+.gra-grade {
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: 36px;
+  margin-top: 44px;
+  display: grid;
+}
+
+.gra-lista {
+  gap: 10px;
+  display: grid;
+}
+
+.gra-lista button {
+  font: inherit;
+  text-align: left;
+  color: var(--giz-3);
+  border-radius: var(--raio);
+  cursor: pointer;
+  background: none;
+  border: 1px solid #0000;
+  gap: 4px;
+  padding: 16px 18px;
+  transition: background .25s, border-color .25s, color .25s;
+  display: grid;
+}
+
+.gra-lista b {
+  color: var(--giz-2);
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.gra-lista span {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.gra-lista button:hover {
+  background: var(--asfalto-2);
+}
+
+.gra-lista button[aria-selected="true"] {
+  background: var(--box);
+  border-color: var(--linha);
+  color: var(--giz-2);
+}
+
+.gra-lista button[aria-selected="true"] b {
+  color: var(--giz);
+}
+
+.gra-janela {
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: #111215;
+  overflow: hidden;
+  box-shadow: 0 40px 90px -40px #000000e6;
+}
+
+.gra-palco {
+  aspect-ratio: 98 / 74;
+  position: relative;
+}
+
+.gra-palco img {
+  object-fit: contain;
+  opacity: 0;
+  visibility: hidden;
+  width: 100%;
+  height: 100%;
+  transition: opacity .35s, visibility 0s .35s;
+  position: absolute;
+  inset: 0;
+}
+
+.gra-palco img.ativa {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .35s;
+}
+
 .historico {
   padding: 12vh 0;
 }
@@ -2032,6 +2118,34 @@ details p {
 
   .vitrine {
     height: 110vh;
+  }
+
+  .gra-grade {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .gra-janela {
+    order: -1;
+    margin: 0 -8px;
+  }
+
+  .gra-lista {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .gra-lista button {
+    padding: 12px;
+  }
+
+  .gra-lista b {
+    font-size: 17px;
+  }
+
+  .gra-lista span {
+    display: none;
   }
 }
 
