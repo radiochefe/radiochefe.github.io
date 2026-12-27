@@ -867,7 +867,8 @@
 	try {
 		salvo = localStorage.getItem("rc-idioma");
 	} catch {}
-	const inicial = salvo || ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
+	const robo = /bot|crawl|spider|slurp/i.test(navigator.userAgent);
+	const inicial = salvo || (robo || (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
 	if (inicial === "en") aplicarIdioma("en");
 	aoRolar();
 })();
