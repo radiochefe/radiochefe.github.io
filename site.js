@@ -883,4 +883,22 @@
 	const inicial = salvo || (robo || (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
 	if (inicial === "en") aplicarIdioma("en");
 	aoRolar();
+	const contarVisita = (oQue) => {
+		if (location.hostname !== "radiochefe.github.io" || robo || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+		try {
+			fetch("https://radio-chefe-numeros.radiochefe.workers.dev/visita", {
+				method: "POST",
+				mode: "no-cors",
+				credentials: "omit",
+				keepalive: true,
+				body: oQue
+			}).catch(() => {});
+		} catch {}
+	};
+	contarVisita("visita");
+	document.addEventListener("click", (e) => {
+		const a = e.target.closest?.("a[href]");
+		if (a?.href.startsWith("https://apps.microsoft.com/")) contarVisita("loja");
+		else if (a?.href.endsWith("/RadioChefe-Setup.exe")) contarVisita("baixar");
+	});
 })();
