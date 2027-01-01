@@ -401,7 +401,7 @@ summary:hover:after {
 .abertura {
   text-align: center;
   min-height: 100svh;
-  padding: calc(var(--topo-h) + 40px) 20px 60px;
+  padding: calc(var(--topo-h) + 40px) 20px calc(12vh + 24px);
   background: radial-gradient(60% 50% at 50% 0%, #e5383b24, transparent 70%),
     var(--asfalto);
   flex-direction: column;

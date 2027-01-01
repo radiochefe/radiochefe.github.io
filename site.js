@@ -820,29 +820,41 @@
 	if (!menosMovimento && matchMedia("(pointer: fine)").matches) {
 		let alvo = scrollY, rodando = false, posto = null;
 		const limite = () => document.documentElement.scrollHeight - innerHeight;
+		const parar = () => {
+			rodando = false;
+			posto = null;
+		};
 		const passo = () => {
+			if (!rodando) return;
 			if (posto !== null && Math.abs(scrollY - posto) > 3) {
-				rodando = false;
-				posto = null;
+				parar();
 				return;
 			}
-			const d = alvo - scrollY;
+			const de = scrollY, d = alvo - de;
 			if (Math.abs(d) < 1) {
 				scrollTo({
 					top: alvo,
 					behavior: "instant"
 				});
-				rodando = false;
-				posto = null;
+				parar();
 				return;
 			}
 			scrollTo({
-				top: scrollY + d * .16,
+				top: de + Math.sign(d) * Math.max(1, Math.abs(d) * .16),
 				behavior: "instant"
 			});
+			if (scrollY === de) {
+				parar();
+				return;
+			}
 			posto = scrollY;
 			requestAnimationFrame(passo);
 		};
+		for (const ev of [
+			"pointerdown",
+			"click",
+			"keydown"
+		]) addEventListener(ev, parar, { capture: true });
 		const rolaPorDentro = (el, dy) => {
 			for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
 				if (/(auto|scroll)/.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight + 1 && (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0)) return true;
